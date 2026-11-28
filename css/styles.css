@@ -484,9 +484,9 @@ img, video {
 }
 
 .journey-brand-item {
-  opacity: 0.42;
+  opacity: 1;
   cursor: default;
-  filter: grayscale(0.2);
+  filter: none;
 }
 
 .journey-brand-link img,
