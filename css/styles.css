@@ -59,6 +59,7 @@
   --on-dark-muted: #b8b8b2;
   --rule: #111111;
   --rule-soft: #9c9c96;
+  --display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --mono: 'Courier Prime', 'Courier New', monospace;
   --brush: 'Permanent Marker', cursive;
   --container: 1120px;
@@ -289,8 +290,8 @@ img, video {
 
 /* 1. Hero */
 .hero {
-  padding: 104px 0 92px;
-  min-height: clamp(460px, 60vh, 580px);
+  padding: 68px 0 60px;
+  min-height: auto;
   display: flex;
   align-items: center;
 }
@@ -298,32 +299,102 @@ img, video {
 .hero-stage {
   position: relative;
   z-index: 2;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 44px;
+  gap: 34px;
   text-align: center;
 }
 
 .hero-core {
-  max-width: 780px;
+  max-width: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.hero-title {
-  margin: 0 0 38px;
-  font-family: var(--mono);
-  font-size: clamp(1.15rem, 1.95vw, 1.45rem);
-  font-weight: 400;
-  line-height: 1.55;
+.hero-display {
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: clamp(3rem, 7.2vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 
-.hero-title strong {
+.hero-subline {
+  margin: 0 0 28px;
+  max-width: 660px;
+  font-family: var(--mono);
+  font-size: clamp(0.95rem, 1.45vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.hero-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hero-thumb-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  text-align: left;
+}
+
+.hero-thumb-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--ink);
+  background: var(--mat);
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.hero-thumb-card:hover .hero-thumb-frame {
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.hero-thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.hero-thumb-frame img.hero-thumb-pos-top {
+  object-position: center 12%;
+}
+
+.hero-thumb-frame img.hero-thumb-contain-dark {
+  object-fit: contain;
+  background: #0a0a0a;
+  padding: 4px;
+}
+
+.hero-thumb-card:hover .hero-thumb-frame img {
+  transform: scale(1.03);
+}
+
+.hero-thumb-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hero-pills {
@@ -426,9 +497,9 @@ img, video {
 .brush-heading {
   margin: 0;
   font-family: var(--brush);
-  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  font-size: clamp(2.35rem, 4.8vw, 3.6rem);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.06;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink);
@@ -560,8 +631,11 @@ img, video {
 
 .strength-card h3 {
   margin: 0 0 10px;
-  font-size: 1.125rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .strength-card p {
@@ -604,10 +678,11 @@ img, video {
 
 .sub-title {
   margin: 0 0 22px;
-  font-size: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.45rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
   border-bottom: 2px solid var(--ink);
   padding-bottom: 8px;
   display: inline-block;
@@ -906,6 +981,8 @@ img, video {
 }
 
 .case-card {
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 2px solid var(--ink);
   padding: 32px;
@@ -913,10 +990,11 @@ img, video {
 }
 
 .case-header {
+  order: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 20px;
+  gap: 8px;
+  padding-bottom: 18px;
   border-bottom: 2px solid var(--ink);
   margin-bottom: 24px;
 }
@@ -924,59 +1002,74 @@ img, video {
 .case-header-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
 .case-label {
   display: inline-block;
-  padding: 4px 12px;
-  background: var(--black);
-  color: var(--surface);
-  font-size: 0.75rem;
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
   font-weight: 700;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
+  color: var(--ink);
 }
 
 .case-meta {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--ink-muted);
 }
 
 .case-title {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.case-card > .video-reel-grid,
+.case-card > .image-grid-2x2,
+.case-card > .slide-grid-3,
+.case-card > .specimen-toolbar,
+.case-card > .specimen-grid {
+  order: 2;
 }
 
 .case-details {
+  order: 3;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px 24px;
-  margin-bottom: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 26px 0 0;
+  border-bottom: 1px solid #c8c8c2;
 }
 
 .case-detail-item {
-  padding: 16px 18px;
-  background: var(--paper-alt);
-  border: 1.5px solid #cfcfc9;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #c8c8c2;
 }
 
 .case-detail-item-me {
-  background: var(--paper);
-  border-color: var(--ink);
+  background: transparent;
+  border-top: 2px solid var(--ink);
 }
 
 .case-detail-label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 0.75rem;
+  margin-bottom: 5px;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
@@ -986,13 +1079,15 @@ img, video {
 
 .case-detail-item p {
   margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 /* Case 7: 5-step inline pipeline diagram */
 .case-flow-wrap {
-  margin-bottom: 28px;
+  order: 4;
+  margin: 22px 0 0;
   padding: 18px 20px;
   background: var(--paper-alt);
   border: 1.5px solid var(--ink);
@@ -1732,7 +1827,11 @@ img, video {
     margin-bottom: 44px;
   }
   .hero {
-    padding: 80px 0 70px;
+    padding: 56px 0 48px;
+  }
+  .hero-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
   .quick-facts {
     padding: 48px 0 80px;
@@ -1909,7 +2008,25 @@ img, video {
   }
   .hero {
     min-height: auto;
-    padding: 58px 0 48px;
+    padding: 42px 0 38px;
+  }
+  .hero-display {
+    font-size: clamp(2.35rem, 11vw, 3.25rem);
+    margin-bottom: 14px;
+  }
+  .hero-subline {
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+  }
+  .hero-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-thumb-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .hero-thumb-card:last-child .hero-thumb-frame {
+    aspect-ratio: 16 / 9;
   }
   .hero-pills {
     flex-direction: column;
@@ -2034,6 +2151,9 @@ img, video {
 }
 
 @media (max-width: 360px) {
+  .hero-display {
+    font-size: 2.15rem;
+  }
   .journey-marquee-item {
     padding-right: 52px;
   }
