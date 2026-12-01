@@ -978,11 +978,13 @@ img, video {
   display: flex;
   flex-direction: column;
   gap: 48px;
+  counter-reset: case-counter;
 }
 
 .case-card {
   display: flex;
   flex-direction: column;
+  counter-increment: case-counter;
   background: var(--surface);
   border: 2px solid var(--ink);
   padding: 32px;
@@ -1009,11 +1011,20 @@ img, video {
 
 .case-label {
   display: inline-block;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  line-height: 1;
+}
+
+.case-label::before {
+  content: counter(case-counter, decimal-leading-zero);
   font-family: var(--display);
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-size: 2.5rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 
@@ -2019,14 +2030,17 @@ img, video {
     margin-bottom: 22px;
   }
   .hero-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 70%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
   }
-  .hero-thumb-card:last-child {
-    grid-column: 1 / -1;
-  }
-  .hero-thumb-card:last-child .hero-thumb-frame {
-    aspect-ratio: 16 / 9;
+  .hero-thumb-card {
+    scroll-snap-align: start;
   }
   .hero-pills {
     flex-direction: column;
